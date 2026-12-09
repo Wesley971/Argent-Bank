@@ -1,72 +1,44 @@
-# Argent Bank API
+# Argent Bank
 
-This codebase contains the code needed to run the backend for Argent Bank.
+Application bancaire en React et Redux : page d'accueil, connexion, espace client et modification du nom d'utilisateur, branchés sur une API Node.js. Réalisée dans le cadre de la formation Développeur Intégrateur Web d'OpenClassrooms.
 
-## Getting Started
+**[Voir le site en ligne](https://wesley971.github.io/Argent-Bank/)**
 
-### Prerequisites
+![Page d'accueil d'Argent Bank](docs/screenshots/home.jpg)
 
-Argent Bank uses the following tech stack:
+## Ce que j'ai fait
 
-- [Node.js v12](https://nodejs.org/en/)
-- [MongoDB Community Server](https://www.mongodb.com/try/download/community)
+- Intégration des maquettes HTML/CSS fournies en composants React (en-tête, bannière, cartes de comptes, formulaires).
+- Gestion de l'état avec Redux Toolkit : un slice pour la session (jeton, profil, mode édition) et des thunks asynchrones pour les appels à l'API.
+- Authentification par jeton JWT : connexion, option « Remember me » (localStorage ou sessionStorage), déconnexion et redirection si l'utilisateur n'est pas connecté.
+- Récupération du profil et modification du nom d'utilisateur via l'API (`POST` et `PUT /user/profile`).
 
-Please make sure you have the right versions and download both packages. You can verify this by using the following commands in your terminal:
+| Espace client | Accueil (mobile) |
+| --- | --- |
+| ![Espace client avec les trois comptes et le bouton Edit Name](docs/screenshots/compte.jpg) | ![Page d'accueil sur mobile](docs/screenshots/mobile.jpg) |
+
+### À propos de la démo en ligne
+
+GitHub Pages ne sert que des fichiers statiques, donc la démo en ligne n'a pas de serveur : elle simule l'API avec les deux comptes de test du projet. Pour essayer : `tony@stark.com` / `password123` ou `steve@rogers.com` / `password456`. En local, le front appelle la vraie API.
+
+## Stack
+
+React 18, Redux Toolkit, React Router 6, SASS, Vite. API : Node.js, Express, MongoDB (Mongoose), JWT, documentation Swagger.
+
+## Lancer le projet
+
+Prérequis : Node.js et MongoDB en local.
 
 ```bash
-# Check Node.js version
-node --version
-
-# Check Mongo version
-mongo --version
-```
-
-### Instructions
-
-1. Fork this repo
-1. Clone the repo onto your computer
-1. Open a terminal window in the cloned project
-1. Run the following commands:
-
-```bash
-# Install dependencies
+# API (dossier racine), sur http://localhost:3001
 npm install
-
-# Start local dev server
 npm run dev:server
+npm run populate-db   # crée les deux comptes de test
 
-# Populate database with two users
-npm run populate-db
+# Front (dossier Frontends), dans un autre terminal
+cd Frontends
+npm install
+npm run dev
 ```
 
-Your server should now be running at http://locahost:3001 and you will now have two users in your MongoDB database!
-
-## Populated Database Data
-
-Once you run the `populate-db` script, you should have two users in your database:
-
-### Tony Stark
-
-- First Name: `Tony`
-- Last Name: `Stark`
-- Email: `tony@stark.com`
-- Password: `password123`
-
-### Steve Rogers
-
-- First Name: `Steve`,
-- Last Name: `Rogers`,
-- Email: `steve@rogers.com`,
-- Password: `password456`
-
-## API Documentation
-
-To learn more about how the API works, once you have started your local environment, you can visit: http://localhost:3001/api-docs
-
-## Design Assets
-
-Static HTML and CSS has been created for most of the site and is located in: `/designs`.
-
-For some of the dynamic features, like toggling user editing, there is a mock-up for it in `/designs/wireframes/edit-user-name.png`.
-
-And for the API model that you will be proposing for transactitons, the wireframe can be found in `/designs/wireframes/transactions.png`.
+La documentation de l'API est disponible sur http://localhost:3001/api-docs une fois le serveur lancé.
